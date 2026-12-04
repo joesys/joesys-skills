@@ -86,8 +86,8 @@ def test_sibling_skills_are_options_not_steps() -> None:
     # The source skill runs one of its steps "as an arena" and borrows a step
     # of another skill by number. This collection has neither link.
     canonical, codex = skills()
-    assert "`/codex`, `/antigravity`, or `/ai-council`" in compact(canonical)
-    assert "`$codex`, `$antigravity`, or `$ai-council`" in compact(codex)
+    assert "via `/ai-council` is an option" in compact(canonical)
+    assert "via `$ai-council` is an option" in compact(codex)
 
     for folder in (CANONICAL_DIR, CODEX_DIR):
         paths = sorted(folder.rglob("*.md"))

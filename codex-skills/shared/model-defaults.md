@@ -2,7 +2,7 @@
 
 Single source of truth for default model identifiers and CLI flags used across skills. When a model version changes, update this file — all skills that reference it will pick up the new defaults.
 
-**Consumers:** all skills that spawn same-platform subagents, plus codex, antigravity, claude, grok, ai-council, codereview, quick-review, architect, and security-audit
+**Consumers:** all skills that spawn same-platform subagents, plus ai-council, codereview, quick-review, architect, and security-audit
 
 ---
 
@@ -10,14 +10,32 @@ Single source of truth for default model identifiers and CLI flags used across s
 
 | Provider | Model ID | Used In |
 |---|---|---|
-| OpenAI (Codex CLI) | `gpt-6.2-astra` | `$codex`, `$ai-council`, `$codereview`, `$architect`, `$security-audit` (reviewer) |
+| OpenAI (Codex CLI) | `gpt-6.2-astra` | `$codereview`, `$architect`, `$security-audit` (reviewer) |
 | OpenAI (Codex CLI) | `gpt-6.2-sol` | `$security-audit` (finder 2) |
-| Google (Antigravity CLI) | *(managed by agy; latest neon, currently `gemini-4-neon-xhigh`)* | `$antigravity`, `$ai-council`, `$codereview`, `$architect`, `$security-audit` (finder 4, fallback reviewer) |
-| Anthropic (Claude CLI) | `fable` | `$claude`, `$ai-council` (Claude leg), `$architect`, `$security-audit` (reviewer) |
+| Google (Antigravity CLI) | *(managed by agy; latest neon, currently `gemini-4-neon-xhigh`)* | `$codereview`, `$architect`, `$security-audit` (finder 4, fallback reviewer) |
+| Anthropic (Claude CLI) | `fable` | `$architect`, `$security-audit` (reviewer) |
 | Anthropic (Claude CLI) | `opus` | `$security-audit` (finder 1, fallback reviewer) |
-| xAI (Grok CLI) | *(managed by grok)* | `$grok`, `$ai-council`, `$security-audit` (finder 3) |
+| xAI (Grok CLI) | *(managed by grok)* | `$security-audit` (finder 3) |
 
 `fable` and `opus` are names that the Claude CLI resolves to its newest model of each line. The Codex CLI has no such names, so its identifiers are updated here by hand. The Codex identifiers were checked against the model list of the Codex CLI and with a live call on 2026-11-21.
+
+## AI Council Seats
+
+Single source of truth for `$ai-council` seats across T3 Code and Herdr. Always pass the pinned effort option explicitly on every call: in T3 Code's catalog, `gpt-6.2-astra` defaults to `low` and `claude-fable-5-2` defaults to `medium`. Never silently substitute another model if a pinned ID is missing or disabled.
+
+| Seat | T3 `providerInstanceId` | Model ID (T3) | T3 Effort Option | Herdr `--kind` | Herdr Interactive Flags (after `--`) | Actual Write Guard (Herdr) |
+|---|---|---|---|---|---|---|
+| Neon | `antigravity` | `gemini-4-neon` | `thought_level: "xhigh"` | `agy` | `--model gemini-4-neon --effort xhigh --sandbox --mode auto` | Terminal sandbox + prompt bans + `git-compare` (`auto` can approve edits) |
+| Astra | `codex` | `gpt-6.2-astra` | `reasoningEffort: "xhigh"` | `codex` | `-m gpt-6.2-astra -c model_reasoning_effort="xhigh" --sandbox read-only -a never --no-alt-screen` | Read-only sandbox + prompt bans + `git-compare` |
+| Fable | `claudeAgent` | `claude-fable-5-2` | `effort: "high"` | `claude` | `--model fable --effort high --permission-mode auto` | Prompt bans + `git-compare` (`auto` can approve edits) |
+| Grok 4.7 | `grok` | `grok-4.7` | `reasoningEffort: "xhigh"` | `grok` | `-m grok-4.7 --effort xhigh --permission-mode auto --no-subagents --no-alt-screen --deny "Bash(touch *)" --deny "Bash(mkdir *)"` | Deny rules + prompt bans + `git-compare` (`auto` can approve edits) |
+
+Notes on AI Council seats:
+- T3 Code returns a shortened catalog (`omittedModels > 0`), so verify any missing pinned ID with a targeted `orchestrator_capabilities` `search` before marking the seat unavailable. Judge a disabled provider from its `constraints` list, never from an empty `models` array.
+- Do **not** pass `--add-dir` to any seat: Grok rejects additional directories, Codex treats `--add-dir` as writable, and extra `/tmp` directories trigger trust dialogs in Claude Code. Prompt and packet files live inside a git-ignored project-local `<SEAT_DIR>`, while secret label maps and host state stay in `<HOST_DIR>` outside the project.
+- Never use full-bypass flags (`--dangerously-skip-permissions`, `bypassPermissions`, `--always-approve`) by default.
+- Do not pass `--sandbox read-only` to Grok (refused in live runs; see § Grok below).
+- Fable is intentionally pinned to `high` (Anthropic's effort scale extends up to `ultrathink`).
 
 ## Review Model Routing
 

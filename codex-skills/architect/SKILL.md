@@ -159,8 +159,7 @@ part of the design, and the user may want it fixed first.
 Then stop. Do not start to build. The last section of the package names the
 first step, for the request that follows.
 
-For one more opinion on the merged design, `$codex`, `$antigravity`, or
-`$ai-council` is an option.
+For a multi-model peer review of the merged design, `$ai-council` is an option.
 
 ## Edge Cases
 

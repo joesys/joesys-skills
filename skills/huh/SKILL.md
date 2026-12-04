@@ -1,6 +1,6 @@
 ---
 name: huh
-description: "Use when the user invokes /huh to re-explain the previous assistant message in plain language an ESL reader can follow — the issue, the options with pros and cons, and a recommendation with its trade-off — closing with where the answer is least confident and what the operator has not asked. SKIP if the user wants a second model's independent opinion — that's /claude, /codex, /antigravity, or /ai-council."
+description: "Use when the user invokes /huh to re-explain the previous assistant message in plain language an ESL reader can follow — the issue, the options with pros and cons, and a recommendation with its trade-off — closing with where the answer is least confident and what the operator has not asked. SKIP if the user wants other models' independent opinions — that's /ai-council."
 ---
 
 # Huh Skill

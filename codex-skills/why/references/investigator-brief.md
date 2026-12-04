@@ -69,7 +69,7 @@ repository.
   records one insight from one change, close to the time it happened.
 - **Handoff files:** `.handoffs/`. A handoff records decisions and
   constraints at the moment that work changed hands.
-- **Saved council answers:** `docs/ai-council/`. They record the options
+- **Saved council answers:** `docs/ai-council/` (when a run was saved with `--save` or `--path`). They record the options
   that several models compared before a decision.
 - **Retrospective reports,** wherever the project keeps them.
 - **Agent instruction files:** `AGENTS.md`, `CLAUDE.md`, and the files they
