@@ -18,17 +18,22 @@ interfaces, update all callers listed below.
 **Callers:**
 - `../commit/SKILL.md` — Post-Commit: Devlog Scrap Capture section
 - `../retrospective/SKILL.md` — Final Steps, step 1
-- `../ai-council/SKILL.md` — Post-Synthesis Options, item 3 (suggestion only)
+- `../ai-council/SKILL.md` — Synthesis (suggestion only)
 
-## Delegation Skill Resume Interfaces
+## AI Council Interface
 
-**Codex resume:** `$codex resume [prompt]` or `$codex resume <SESSION_ID> [prompt]`
-**Antigravity resume:** `$antigravity resume [prompt]` or `$antigravity resume <ID> [prompt]`
-**Claude resume:** `$claude resume [prompt]` or `$claude resume <name> [prompt]`
-**Grok resume:** `$grok resume [prompt]` or `$grok resume <SESSION_ID> [prompt]`
+**Invocation:** `$ai-council [--deep] [--save] [--path <dir>] [--no-save] <question>`
+
+**Behavior contract:**
+- Runs an adaptive multi-stage blind deliberation across four frontier models pinned in `./model-defaults.md` § AI Council Seats (Neon `xhigh`, Astra `xhigh`, Fable `high`, Grok 4.7 `xhigh`).
+- Auto-detects the host backend in priority order: **T3 Code** first, **Herdr** (`HERDR_ENV=1`) second. Stops with a clear error outside both; does not fall back to headless CLI commands.
+- Stage 1 runs independent fresh-context analysis; Stage 2 runs totally blind cross-critique (`Response A-D`, randomized labels, rotated display order, 4-line trailer with `Top Pick`); Stage 3 runs at most once (`Critique 1-4`) when `--deep` is set, seats disagree on `Top Pick`, or any valid Stage 2 trailer reports `New Blocking Evidence != None`, `Formal Dissent != None`, or at least two seats report `Status: Open disagreement`.
+- Uses `../ai-council/helpers/council_state.py` for split host/seat run folders, working-tree mutation snapshots (supporting dirty repos), label assignment/rotation + blind Markdown output, prompt rendering with `--allow` leak-scan and T3 UTF-16 budget checks, capture verification, label-only Stage 2 trailer evaluation, and end-of-synthesis unblinding.
+- Immediately reports and retires any seat that hits quota, rate limits, or a disabled provider; preserves every `Formal Dissent` verbatim.
+- Writes no project reports by default (only a temporary git-ignored seat folder for prompt/packet files that `cleanup-run` deletes at run end, while secret label maps stay outside the project); `--save` or `--path <dir>` writes `stage1/`, `stage2/`, optional `stage3/`, `anonymization-map.json`, and `synthesis.md`. `--no-save` is an accepted compatibility no-op.
 
 **Callers:**
-- `../ai-council/SKILL.md` — Post-Synthesis Options, item 1 (Codex, Antigravity, Claude, and Grok)
+- None currently — this skill is user-invoked only (named as an option by `$huh`, `$architect`, and `$blast-radius`)
 
 
 ## Review Principles Interface
@@ -266,7 +271,7 @@ interfaces, update all callers listed below.
 - Proves that fact with a script or a test that runs the real code, or
   writes `unproven`. Every fact carries one of five proof levels: Said,
   Pointed, Walked, Ran, Reproduced.
-- Names `$why`, `$codex`, `$antigravity` and `$ai-council` as options. It
+- Names `$why` and `$ai-council` as options. It
   runs none of them by itself.
 - Changes no product code. Leaves its proof script uncommitted and names it
   in the reply. Never commits or pushes.
@@ -330,7 +335,7 @@ interfaces, update all callers listed below.
 - Designs and stops. Writes no code file in the project, and never
   implements, commits, or pushes. `--save` writes the package to
   `docs/architect/<short-name>.md`.
-- Names `$explain`, `$why`, `$codex`, `$antigravity` and `$ai-council` as
+- Names `$explain`, `$why`, and `$ai-council` as
   options. It runs none of them by itself.
 
 **Callers:**

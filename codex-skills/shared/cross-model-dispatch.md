@@ -9,7 +9,7 @@ Current model identifiers and CLI command templates are in `./model-defaults.md`
 ## Rules
 
 - Run every cross-model dispatch in read-only or plan mode. Cross-model reviewers think; they never write.
-- Write each prompt to a temp file and pipe it on stdin, with a 10-minute (600000 ms) shell timeout. The pattern is in `./delegation-common.md` § Prompt Delivery. Delete the temp files afterwards.
+- Write each prompt to a temp file with a single-quoted heredoc (`<< 'PROMPT_EOF'`), pipe it to the CLI on stdin with a 10-minute (600000 ms) shell timeout, then delete the temp file. The quoted heredoc stops the shell from expanding `$`, backticks, and `!`.
 - Run the dispatches in parallel with the host's own subagents, in a single response. Running them one after another loses the speedup.
 
 ---

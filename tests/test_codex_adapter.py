@@ -16,20 +16,16 @@ import install_codex_skills
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_SKILLS = {
     "ai-council",
-    "antigravity",
     "architect",
     "benchmark-checklist",
     "blast-radius",
-    "claude",
     "codebase-audit",
     "codereview",
-    "codex",
     "commit",
     "create-formal-verification-skill",
     "create-verification-skill",
     "devlog",
     "explain",
-    "grok",
     "handoff",
     "huh",
     "human-review-guide",
@@ -67,9 +63,7 @@ PINNED_SUBAGENT_MODEL = re.compile(
     re.IGNORECASE,
 )
 
-ALLOWED_EXPLICIT_MODEL_DOCS = {
-    Path("ai-council/SKILL.md"),
-}
+ALLOWED_EXPLICIT_MODEL_DOCS: set[Path] = set()
 
 
 def _tree_snapshot(root: Path) -> dict[str, bytes]:
@@ -180,7 +174,17 @@ def test_generated_files_never_name_the_claude_plugin_root(tmp_path):
 def test_no_skill_mentions_a_removed_skill(tmp_path):
     output = tmp_path / "joesys-skills"
     codex_adapter.build_collection(REPO_ROOT, output)
-    removed = ["preferences", "handbook", "dashboard", "plan-review", "export"]
+    removed = [
+        "preferences",
+        "handbook",
+        "dashboard",
+        "plan-review",
+        "export",
+        "claude",
+        "codex",
+        "antigravity",
+        "grok",
+    ]
     mention = re.compile(
         r"(?<![\w/.~-])[/$](" + "|".join(map(re.escape, removed)) + r")(?![\w-])"
     )
@@ -234,18 +238,16 @@ def test_same_platform_subagents_inherit_parent_model(tmp_path):
         assert "omit the per-call `model` and `effort` fields" in defaults
 
 
-def test_ai_council_keeps_its_cross_model_fable_exception(tmp_path):
+def test_ai_council_reads_seats_from_model_defaults_and_ships_helper(tmp_path):
     output = tmp_path / "joesys-skills"
     codex_adapter.build_collection(REPO_ROOT, output)
 
-    for skill_path in (
-        REPO_ROOT / "skills" / "ai-council" / "SKILL.md",
-        output / "ai-council" / "SKILL.md",
-    ):
-        skill = skill_path.read_text(encoding="utf-8")
-        assert "intentional cross-model council leg" in skill
-        assert 'model: "fable"' in skill
-        assert "Use CLI** when the parent is not Claude Code" in skill
+    canonical = (REPO_ROOT / "skills" / "ai-council" / "SKILL.md").read_text(encoding="utf-8")
+    codex = (output / "ai-council" / "SKILL.md").read_text(encoding="utf-8")
+    assert "`shared/model-defaults.md` § AI Council Seats" in canonical
+    assert "`../shared/model-defaults.md` Section AI Council Seats" in codex
+    assert (output / "ai-council" / "helpers" / "council_state.py").is_file()
+    assert not (output / "ai-council" / "helpers" / "test_council_state.py").exists()
 
 
 def test_generated_skill_markdown_is_ascii_for_windows_validator(tmp_path):
@@ -368,7 +370,7 @@ def test_plugin_versions_are_synchronized():
         if plugin["name"] == "joesys-skills"
     )
 
-    assert claude_plugin["version"] == "22.5.0"
+    assert claude_plugin["version"] == "22.6.0"
     assert codex_plugin["version"] == claude_plugin["version"]
     assert antigravity_plugin["version"] == claude_plugin["version"]
     assert marketplace_version == claude_plugin["version"]
@@ -399,13 +401,15 @@ def test_generated_docs_have_no_cross_host_path_contradictions(tmp_path):
     assert "`.claude/` directory doesn't exist" not in combined
 
 
-def test_generated_manifest_publishes_release_22_5_with_29_skills(tmp_path):
+def test_generated_manifest_publishes_release_22_6_with_25_skills(tmp_path):
     output = tmp_path / "joesys-skills"
     manifest = codex_adapter.build_collection(REPO_ROOT, output)
 
-    assert manifest["source_version"] == "22.5.0"
-    assert len(manifest["installed_skills"]) == 29
+    assert manifest["source_version"] == "22.6.0"
+    assert len(manifest["installed_skills"]) == 25
     assert "prompt" in manifest["installed_skills"]
+    assert (output / "ai-council" / "helpers" / "council_state.py").is_file()
+    assert not (output / "ai-council" / "helpers" / "test_council_state.py").exists()
     assert (output / "restructure-commit" / "helpers" / "dag_rewrap.py").is_file()
     assert (output / "restructure-commit" / "references" / "book-toc-examples.md").is_file()
     assert not (output / "restructure-commit" / "helpers" / "test_dag_rewrap.py").exists()
@@ -507,5 +511,4 @@ def test_no_generated_file_turns_a_file_name_into_a_skill_mention(tmp_path):
         assert not found, (markdown.relative_to(output), found and found.group(0))
 
     council = (output / "ai-council" / "SKILL.md").read_text(encoding="utf-8")
-    assert "cat > <RUN_DIR>/codex.txt" in council
     assert "<RUN_DIR>$" not in council
