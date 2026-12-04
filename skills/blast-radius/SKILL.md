@@ -123,8 +123,8 @@ would prove it.
 - **Before you merge.** The cheapest test or reproduction that would catch
   the real bug, with the path of the script that you wrote.
 
-For a big or wide change, a second model's reading is an option: `/codex`,
-`/antigravity`, or `/ai-council`. Different models catch different bugs.
+For a big or wide change, a multi-model reading via `/ai-council` is an option.
+Different models catch different bugs.
 
 ## Edge Cases
 

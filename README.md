@@ -1,6 +1,6 @@
 # joesys-skills
 
-A collection of 29 agent skills for Claude Code, Codex, and Antigravity: turn
+A collection of 25 agent skills for Claude Code, Codex, and Antigravity: turn
 rough ideas into reusable prompts, consult other AI models, review code,
 understand projects, improve engineering workflows, and preserve or publish
 development work.
@@ -59,11 +59,7 @@ codex plugin marketplace upgrade
 | Goal | Skill | What it does |
 |---|---|---|
 | Write prompts | [`prompt`](#prompt) | Turn rough thoughts into a copy-ready prompt and explain the improvements |
-| Consult models | [`ai-council`](#ai-council) | Ask Claude, Codex, Antigravity, and Grok, then synthesize their views |
-| Consult models | [`claude`](#claude) | Delegate a prompt to a separate Claude CLI session |
-| Consult models | [`codex`](#codex) | Delegate a prompt to a separate Codex CLI session |
-| Consult models | [`antigravity`](#antigravity) | Delegate a prompt to Google's Antigravity CLI |
-| Consult models | [`grok`](#grok) | Delegate a prompt to xAI's Grok CLI |
+| Consult models | [`ai-council`](#ai-council) | Run an adaptive blind multi-stage deliberation across Neon, Astra, Fable, and Grok 4.7 (T3 Code / Herdr) |
 | Review | [`codereview`](#codereview) | Run a comprehensive multi-domain code review |
 | Review | [`quick-review`](#quick-review) | Scan quickly for P0-P1 correctness and security bugs |
 | Review | [`readability-review`](#readability-review) | Grade how well code reads as a story |
@@ -112,73 +108,20 @@ Default model identifiers and CLI flags are centralized in
 
 ### ai-council
 
-Consult Claude, Codex, Antigravity, and Grok in parallel on the same question,
-then synthesize consensus, disagreements, and confidence. Results are saved
-by default. Grok runs read-only, with the model from your own Grok settings.
+Run an adaptive multi-stage blind deliberation across four frontier models
+(Neon `xhigh`, Astra `xhigh`, Fable `high`, and Grok 4.7 `xhigh`) using T3 Code
+(preferred) or Herdr (`HERDR_ENV=1`). Stage 1 gathers independent answers, Stage
+2 runs totally blind cross-critique (`Response A-D`), and Stage 3 runs once when
+unresolved new evidence, formal dissents, or open splits remain (or with
+`--deep`). Every `Formal Dissent` is preserved verbatim, quota-hit seats are
+skipped with an immediate notice, and no report files are written unless you
+pass `--save` or `--path`.
 
 ```text
 /ai-council "Should we use PostgreSQL or MongoDB for user data?"
-/ai-council --no-save "Quick question about caching strategies"
-/ai-council --path ./notes "Compare REST and GraphQL for this use case"
-```
-
-### claude
-
-Delegate code analysis, refactoring, or automated editing to Anthropic's Claude
-Code CLI. The host presents Claude's response, evaluates it critically, and
-supports latest or named-session resume.
-
-```text
-/claude "explain the auth flow in this repo"
-/claude --model sonnet "analyze this function"
-/claude --permission-mode acceptEdits "fix the lint errors"
-/claude --effort max "analyze the architecture deeply"
-/claude --bare "analyze without plugins or hooks"
-/claude resume "follow up on that"
-/claude resume my-review "continue that named session"
-```
-
-### codex
-
-Delegate code analysis, refactoring, or automated editing to OpenAI's Codex
-CLI. The skill captures the session identifier when available, evaluates the
-response, and supports reliable session resume. The current default model is
-`gpt-6.2-astra`.
-
-```text
-/codex "explain the auth flow in this repo"
-/codex --model gpt-6.2-astra "analyze this function"
-/codex --sandbox workspace-write "fix the lint errors"
-/codex resume "follow up on the latest session"
-/codex resume <SESSION_ID> "continue this specific session"
-```
-
-### antigravity
-
-Delegate prompts to Google's Antigravity CLI (`agy`) and critically evaluate
-the result. The included adapter forwards output from current `agy` releases
-and retains compatibility recovery for affected older releases.
-
-```text
-/antigravity "explain the auth flow in this repo"
-/antigravity resume "follow up on the latest session"
-/antigravity resume <ID> "continue this specific session"
-```
-
-### grok
-
-Delegate prompts to xAI's Grok CLI (`grok`) and critically evaluate the
-result. Grok runs read-only in plan mode and uses the default model from
-your own Grok settings. The skill chooses the session identifier before
-the run, so resume is reliable, and it reports an answer that Grok cut
-short.
-
-```text
-/grok "explain the auth flow in this repo"
-/grok --model grok-4.7-build-fast "analyze this function"
-/grok --effort high "review this design"
-/grok resume "follow up on the last session"
-/grok resume <SESSION_ID> "continue this specific session"
+/ai-council --deep "Design the plugin permission boundary"
+/ai-council --save "Compare REST and GraphQL for this service"
+/ai-council --path ./notes "Evaluate migration options"
 ```
 
 ## Review Code

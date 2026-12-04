@@ -141,13 +141,6 @@ def test_retro_narrative_prompt_uses_plain_wording() -> None:
     assert "no headers, bullet points" in compact(prompts)
 
 
-def test_claude_skill_lists_the_current_cli_flag_values() -> None:
-    # Checked against `claude --help` on 2026-11-11.
-    skill = read("skills/claude/SKILL.md")
-    assert "(`manual`, `acceptEdits`, `auto`, `dontAsk`)" in skill
-    assert "(`low`, `medium`, `high`, `xhigh`, `max`)" in skill
-
-
 PLUGIN_ROOT_SECTION = (
     "## Plugin Root\n\n"
     "`${CLAUDE_PLUGIN_ROOT}` is the plugin root. If that is not a real folder path, "
@@ -242,14 +235,14 @@ def test_reviewers_read_the_reviewed_version_not_whatever_is_on_disk() -> None:
 
 
 def test_claude_delegation_defaults_to_fable() -> None:
-    # General Claude delegation (`/claude`, `/ai-council`, `/architect`,
-    # `/security-audit` reviewer, and review routing) defaults to `fable`.
+    # General Claude delegation (`/architect`, `/security-audit` reviewer,
+    # `/ai-council`, and review routing) defaults to `fable`.
     # `opus` is used only for `/security-audit` (finder 1, fallback reviewer).
     defaults = read("shared/model-defaults.md")
     assert "claude --model fable --effort high --permission-mode plan" in defaults
     assert "--model opus" not in defaults
     assert (
-        "| Anthropic (Claude CLI) | `fable` | `/claude`, `/ai-council` (Claude leg), `/architect`, `/security-audit` (reviewer) |"
+        "| Anthropic (Claude CLI) | `fable` | `/architect`, `/security-audit` (reviewer) |"
         in defaults
     )
     assert (
@@ -264,7 +257,7 @@ def test_claude_delegation_defaults_to_fable() -> None:
 def test_codex_defaults_use_astra_for_general_skills_and_sol_for_security_audit_finder() -> None:
     defaults = read("shared/model-defaults.md")
     assert (
-        "| OpenAI (Codex CLI) | `gpt-6.2-astra` | `/codex`, `/ai-council`, `/codereview`, `/architect`, `/security-audit` (reviewer) |"
+        "| OpenAI (Codex CLI) | `gpt-6.2-astra` | `/codereview`, `/architect`, `/security-audit` (reviewer) |"
         in defaults
     )
     assert "| OpenAI (Codex CLI) | `gpt-6.2-sol` | `/security-audit` (finder 2) |" in defaults
@@ -306,27 +299,6 @@ def test_the_one_grok_command_is_read_only_and_every_resume_is_built_from_it() -
         "<GROK_CMD> --resume <SESSION_ID>",
         "<GROK_CMD> -c",
     ]
-
-
-def test_grok_skill_keeps_stderr_to_catch_an_answer_that_was_cut_short() -> None:
-    # Checked with live runs of grok 1.0.77 on 2026-11-12.
-    # When Grok needs an approval that nobody can give, the run stops early
-    # with exit code 0. One stderr line is the only sign, so stderr is kept
-    # on the first run and on a resume.
-    lines = read("skills/grok/SKILL.md").splitlines()
-    runs = [line for line in lines if line.startswith("<GROK_CMD> ")]
-    assert runs == [
-        # The ID is chosen before the run, so a resume does not depend on
-        # which Grok session is the newest one in the folder.
-        '<GROK_CMD> --session-id "$SESSION_ID" 2>"$GROK_LOG"',
-        '<GROK_CMD> --resume <SESSION_ID> 2>"$GROK_LOG"',
-    ]
-    assert any(line.startswith('cat "$GROK_LOG"') for line in lines)
-    assert any("`permission required:`" in line for line in lines)
-
-    # The skill takes its command from shared/model-defaults.md and never
-    # carries a second copy that could lose a safety flag.
-    assert not [line for line in lines if line.startswith("grok ")]
 
 
 def test_review_rules_are_pasted_for_a_reason_that_is_true() -> None:
@@ -414,16 +386,6 @@ def test_biome_notes_name_the_flags_that_really_write_files() -> None:
 # with the model of the user's settings and with write access, and wrote a
 # file. Claude Code 2.1.330: a session started in plan mode and resumed
 # without the flag ran in the mode `default`.
-
-
-def test_no_skill_says_that_a_resumed_session_keeps_its_read_only_mode() -> None:
-    codex = compact(read("skills/codex/SKILL.md"))
-    assert "Resumed sessions keep the original model, reasoning effort, and sandbox" not in codex
-    assert "does not keep the model, the reasoning effort, or the sandbox" in codex
-
-    claude = compact(read("skills/claude/SKILL.md"))
-    assert "Resumed sessions keep the original model, effort, and permission mode" not in claude
-    assert "does not keep its permission mode" in claude
 
 
 def test_resume_commands_in_the_registry_carry_their_read_only_flags() -> None:
