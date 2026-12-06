@@ -271,7 +271,7 @@ def test_notice_credits_the_source_and_copies_nothing() -> None:
 
 def test_readme_and_interfaces_list_the_skill() -> None:
     readme = compact(read(REPO_ROOT / "README.md"))
-    assert "A collection of 26 agent skills" in readme
+    assert "A collection of 27 agent skills" in readme
     assert "| Review | [`security-audit`](#security-audit) |" in readme
     assert "### security-audit" in readme
 

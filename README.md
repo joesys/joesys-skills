@@ -1,9 +1,9 @@
 # joesys-skills
 
-A collection of 26 agent skills for Claude Code, Codex, and Antigravity: turn
-rough ideas into reusable prompts, consult other AI models, review code,
-understand projects, improve engineering workflows, and preserve or publish
-development work.
+A collection of 27 agent skills for Claude Code, Codex, and Antigravity: turn
+rough ideas into reusable prompts, plan projects and features, consult other AI
+models, review code, understand projects, improve engineering workflows, and
+preserve or publish development work.
 
 The repository is a Claude Code plugin, a Codex plugin marketplace, and a
 native Antigravity plugin. Canonical skills live under `skills/` (loaded
@@ -71,6 +71,7 @@ codex plugin marketplace upgrade
 | Verify | [`maintain-verification-skill`](#maintain-verification-skill) | Bring a `verify-<app>` skill and its feature map back in line with the app |
 | Verify | [`create-formal-verification-skill`](#create-formal-verification-skill) | Check one promise of the code for every case in a stated scope |
 | Verify | [`benchmark-checklist`](#benchmark-checklist) | Test a performance number with seven questions before you report it |
+| Plan | [`blueprint`](#blueprint) | Turn a vague project, feature, or phase into a reviewed Markdown and self-contained HTML plan, one plain-English question at a time |
 | Design | [`architect`](#architect) | Design the shape of new code from several candidates, then stop |
 | Work | [`joesys-mode`](#joesys-mode) | Work on a coding task by 32 engineering principles and a step list |
 | Understand | [`explain`](#explain) | Explain a project, file, symbol, or feature in layers |
@@ -397,6 +398,38 @@ changes no product code and asks before it installs a tool.
 Adapted from pstack by Lauren Tan (MIT License).
 
 ## Design Before Code
+
+### blueprint
+
+Turn a vague idea, new project, new feature, or upcoming phase into a
+crystal-clear plan before writing code. The skill checks that the active model
+meets the approved planning bar in `shared/model-defaults.md`, reads existing
+code or parent blueprints first, and sizes the work adaptively: a compact plan
+for small features, a high-level phased roadmap for bigger projects (deferring
+later phase details until you start each phase), or a detailed Phase Plan via
+`/blueprint phase <N> <file>`.
+
+Each interview turn shows a dynamic progress bar and asks **one question only**
+in plain ESL-friendly English: the issue and context, concrete options with
+pros and cons, and a clear recommendation with its trade-off. For full
+blueprints and phase plans, it offers `/ai-council` first-principles review
+(or lets you run it yourself outside T3 Code and Herdr) followed by a fresh-eyes
+Builder Check before saving canonical Markdown and a zero-dependency,
+single-file self-contained HTML page (`docs/plans/`) with an explicit
+`/joesys-mode` implementation handoff.
+
+```text
+/blueprint an offline-first field notes app for technicians
+/blueprint --small add CSV export to the orders table
+/blueprint phase 2 docs/plans/2026-12-06-field-notes.md
+/blueprint --council --path plans/ redesign our webhook retry worker
+```
+
+The skill stops after approval and never writes product code, scaffolds, or
+commits.
+
+Adapted from `grill-me` by Matt Pocock and `brainstorming` in `obra/superpowers`
+by Jesse Vincent (both MIT License).
 
 ### architect
 

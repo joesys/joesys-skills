@@ -34,7 +34,7 @@ interfaces, update all callers listed below.
 - Writes no project reports by default (only a temporary git-ignored seat folder for prompt/packet files that `cleanup-run` deletes at run end, while secret label maps stay outside the project); `--save` or `--path <dir>` writes `stage1/`, `stage2/`, optional `stage3/`, `anonymization-map.json`, and `synthesis.md`. `--no-save` is an accepted compatibility no-op.
 
 **Callers:**
-- None currently — this skill is user-invoked only (named as an option by `/huh`, `/architect`, and `/blast-radius`)
+- User-invoked directly, or invoked with user confirmation from `skills/blueprint/SKILL.md` (Step 3 Stage A) for first-principles plan review (also named as an option by `/huh`, `/architect`, and `/blast-radius`)
 
 
 ## Review Principles Interface
@@ -398,4 +398,23 @@ interfaces, update all callers listed below.
 - Devlog scrap: optionally suggests `/devlog scrap --from-context` in one line on wrap-up if a surprising insight surfaced (never auto-runs)
 - Preferences: quietly loads `.claude/skill-context/preferences.md` and `.claude/skill-context/teach-me.md` (checking `.agents/skill-context/` first in Antigravity)
 - HTML render: calls `scripts/html_render.py` on opt-in file saves unless `--no-html` or `html_report: off`
+
+## Blueprint Interface
+
+**Invocation:** `/blueprint [<idea, project, or feature> | phase <N> <path-to-blueprint.md>] [--small | --full] [--council | --no-council] [--no-check] [--path <dir>]`
+
+**Behavior contract:**
+- Runs a Model Preflight Check against `shared/model-defaults.md` § Planning Approved Models (Neon `xhigh`, Fable `high+`, Astra `xhigh`): silent on confirmed match, hard pause on confirmed mismatch, and strict pause on Full Blueprints / Phase Plans / unknown scope when effort is hidden (1-line notice on `--small` features).
+- Explores the codebase or parent blueprint before asking (`Look Before You Ask`), sizes the work adaptively (`small-feature`, `full-blueprint` with ordered progressive phases, or `phase-plan` for Phase `<N>`), and interviews one question at a time with a dynamic progress bar and plain ESL-friendly decision cards (issue + context, options with pros/cons, recommendation with stated trade-off).
+- On Full Blueprints and Phase Plans, offers `/ai-council` first-principles stress testing (or saves the draft and asks the user whether to run `/ai-council` themselves or skip when outside T3 Code and Herdr), followed by a fresh-eyes Builder Check subagent (`skills/blueprint/references/builder-check-brief.md`) after consensus.
+- Writes canonical Markdown (`docs/plans/YYYY-MM-DD-<topic-slug>.md`, or `-phase-<N>.md`) containing an explicit `/joesys-mode` Implementation Handoff section, and renders a zero-dependency single-file self-contained HTML companion via `skills/blueprint/helpers/render_blueprint.py --verify`.
+- Hard Gate: writes no product code, scaffolds nothing, installs no packages, and stops after approval (never starts coding in the same turn).
+
+**Callers:**
+- None currently — this skill is user-invoked only
+
+**Outbound interfaces (soft):**
+- AI Council: offers `/ai-council` first-principles review at Step 3 Stage A on Full Blueprints and Phase Plans
+- Implementation handoff: embeds `/joesys-mode` (and optional `/architect` or `/blueprint phase <N>`) inside every generated plan
+- Preferences: quietly loads `.claude/skill-context/preferences.md` (checking `.agents/skill-context/` first in Antigravity)
 
