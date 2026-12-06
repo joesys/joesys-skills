@@ -39,6 +39,7 @@ EXPECTED_SKILLS = {
     "retrospective",
     "security-audit",
     "ss",
+    "teach-me",
     "why",
 }
 
@@ -401,13 +402,14 @@ def test_generated_docs_have_no_cross_host_path_contradictions(tmp_path):
     assert "`.claude/` directory doesn't exist" not in combined
 
 
-def test_generated_manifest_publishes_release_22_6_with_25_skills(tmp_path):
+def test_generated_manifest_publishes_release_22_6_with_26_skills(tmp_path):
     output = tmp_path / "joesys-skills"
     manifest = codex_adapter.build_collection(REPO_ROOT, output)
 
     assert manifest["source_version"] == "22.6.0"
-    assert len(manifest["installed_skills"]) == 25
+    assert len(manifest["installed_skills"]) == 26
     assert "prompt" in manifest["installed_skills"]
+    assert "teach-me" in manifest["installed_skills"]
     assert (output / "ai-council" / "helpers" / "council_state.py").is_file()
     assert not (output / "ai-council" / "helpers" / "test_council_state.py").exists()
     assert (output / "restructure-commit" / "helpers" / "dag_rewrap.py").is_file()

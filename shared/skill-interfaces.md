@@ -19,6 +19,7 @@ interfaces, update all callers listed below.
 - `skills/commit/SKILL.md` — Post-Commit: Devlog Scrap Capture section
 - `skills/retrospective/SKILL.md` — Final Steps, step 1
 - `skills/ai-council/SKILL.md` — Synthesis (suggestion only)
+- `skills/teach-me/SKILL.md` — Performance Assessment Report (suggestion only)
 
 ## AI Council Interface
 
@@ -378,4 +379,23 @@ interfaces, update all callers listed below.
 
 **Callers:**
 - None currently — this skill is user-invoked only
+
+## Teach Me Interface
+
+**Invocation:** `/teach-me [<topic> | <path | symbol | codebase question> | resume <slug-or-path>] [--mastery] [--save] [--path <dir>] [--no-html]`
+
+**Behavior contract:**
+- Teaches general concepts and codebase topics from first principles using the Socratic method: short diagnostic (with cold-start early exit), 0–5 ASCII skill map across 4–10 subskills, one question at a time, strict earned leveling across 2+ independent checks, unannounced spaced review, and devil's advocate probing.
+- Explains every needed fact, rule, syntax detail, and exception first in light ELI5 plain English — one idea at a time, leading with an everyday analogy and a tiny concrete example and naming technical terms last — before asking a reasoning question (with a no-hidden-facts check before every teaching question), and judges mental model rather than English polish (`shared/report-style.md`).
+- Stays strictly read-only on tracked project files (allows isolated scratch checks or read-only verification for hands-on exercises) and chat-only by default.
+- Ends every completed or early-stopped session with an evidence-backed Performance Assessment Report (Progress Snapshot, What You Did Well, Where You Struggled, Likely Blind Spots, What to Drill Next) and a compact `Resume State` block when incomplete.
+- Saves `docs/teach-me/<topic-slug>.md` plus a best-effort HTML companion (`scripts/html_render.py`, unless `--no-html`) only when `--save` is passed or the learner explicitly asks to save progress or the report; `/teach-me resume <slug-or-path>` restores saved state and prior blind spots.
+
+**Callers:**
+- None currently — this skill is user-invoked (or auto-selected on explicit tutoring requests after confirming intent)
+
+**Outbound interfaces (soft):**
+- Devlog scrap: optionally suggests `/devlog scrap --from-context` in one line on wrap-up if a surprising insight surfaced (never auto-runs)
+- Preferences: quietly loads `.claude/skill-context/preferences.md` and `.claude/skill-context/teach-me.md` (checking `.agents/skill-context/` first in Antigravity)
+- HTML render: calls `scripts/html_render.py` on opt-in file saves unless `--no-html` or `html_report: off`
 

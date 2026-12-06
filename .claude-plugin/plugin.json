@@ -1,6 +1,6 @@
 {
   "name": "joesys-skills",
-  "description": "Custom Claude Code skills — prompt writing, plain-language answer re-explanation, multi-model AI delegation, structured git commits, cross-session handoffs, code review, quick review, readability review, human review guide, codebase explanation, codebase quality audit, devlog writing, retrospectives, interaction review, and screenshot analysis",
+  "description": "Custom Claude Code skills — prompt writing, plain-language answer re-explanation, Socratic tutoring, multi-model AI delegation, structured git commits, cross-session handoffs, code review, quick review, readability review, human review guide, codebase explanation, codebase quality audit, devlog writing, retrospectives, interaction review, and screenshot analysis",
   "version": "22.6.0",
   "author": {
     "name": "joesys",
@@ -31,6 +31,10 @@
     "prompt-engineering",
     "prompt-coaching",
     "huh",
+    "teach-me",
+    "socratic-tutor",
+    "tutoring",
+    "first-principles",
     "plain-language",
     "esl",
     "codereview",

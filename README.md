@@ -1,6 +1,6 @@
 # joesys-skills
 
-A collection of 25 agent skills for Claude Code, Codex, and Antigravity: turn
+A collection of 26 agent skills for Claude Code, Codex, and Antigravity: turn
 rough ideas into reusable prompts, consult other AI models, review code,
 understand projects, improve engineering workflows, and preserve or publish
 development work.
@@ -76,6 +76,7 @@ codex plugin marketplace upgrade
 | Understand | [`explain`](#explain) | Explain a project, file, symbol, or feature in layers |
 | Understand | [`why`](#why) | Find why code is built the way it is, from the project's own record |
 | Understand | [`huh`](#huh) | Re-explain the last answer in plain language with options, confidence, and unasked questions |
+| Understand | [`teach-me`](#teach-me) | Drill to mastery on a concept or codebase topic using first-principles Socratic questioning and a blind-spot assessment |
 | Improve | [`retrospective`](#retrospective) | Facilitate an evidence-based development retrospective |
 | Improve | [`interaction-review`](#interaction-review) | Grade human-AI collaboration and coach improvements |
 | Preserve and publish | [`handoff`](#handoff) | Create or resume a drift-aware semantic checkpoint |
@@ -503,6 +504,33 @@ questions the operator has not asked yet.
 ```
 
 The skill explains and stops; it never edits files or runs commands.
+
+### teach-me
+
+Act as a strict personal tutor that takes you from your current level to
+mastery of a general concept or part of the codebase using first-principles
+Socratic questioning. The session starts with a short diagnostic (with a
+cold-start early exit), builds a 0–5 ASCII skill map across 4–10 subskills,
+explains every needed fact first in light ELI5 English with everyday analogies
+and concrete examples before asking one reasoning question at a time,
+interleaves unannounced spaced review, and ends — whether on full mastery or
+early stop — with an evidence-backed Performance Assessment Report covering
+strengths, weak spots, and likely blind spots.
+
+```text
+/teach-me Raft consensus
+/teach-me src/auth/
+/teach-me "how does our cache invalidation work?"
+/teach-me --mastery "Rust lifetimes"
+/teach-me --save src/auth/
+/teach-me resume raft-consensus
+```
+
+The skill stays read-only on tracked project files and chat-only by default.
+Pass `--save` (or ask `"save progress"` / `"save report"`) to write a resumable
+Markdown file and HTML companion under `docs/teach-me/`.
+
+Adapted from the `socratic-tutor` skill in Jane Street's `agent_skills` (MIT License).
 
 ## Improve Workflows
 
