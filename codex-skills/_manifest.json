@@ -1,11 +1,12 @@
 {
   "name": "joesys-skills",
-  "source_version": "22.6.0",
+  "source_version": "23.0.0",
   "installed_skills": [
     "ai-council",
     "architect",
     "benchmark-checklist",
     "blast-radius",
+    "blueprint",
     "codebase-audit",
     "codereview",
     "commit",
@@ -34,6 +35,7 @@
     "$architect",
     "$benchmark-checklist",
     "$blast-radius",
+    "$blueprint",
     "$codebase-audit",
     "$codereview",
     "$commit",
