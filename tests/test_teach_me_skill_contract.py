@@ -147,7 +147,7 @@ def test_readme_and_interfaces_document_teach_me() -> None:
     readme = compact(read(README))
     interfaces = read(INTERFACES)
 
-    assert "A collection of 26 agent skills" in readme
+    assert "A collection of 27 agent skills" in readme
     assert "| Understand | [`teach-me`](#teach-me) |" in readme
     assert "### teach-me" in readme
     assert "/teach-me" in readme

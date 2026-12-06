@@ -19,6 +19,7 @@ EXPECTED_SKILLS = {
     "architect",
     "benchmark-checklist",
     "blast-radius",
+    "blueprint",
     "codebase-audit",
     "codereview",
     "commit",
@@ -45,6 +46,7 @@ EXPECTED_SKILLS = {
 
 SAME_PLATFORM_SUBAGENT_SKILLS = {
     "architect",
+    "blueprint",
     "codebase-audit",
     "codereview",
     "devlog",
@@ -371,7 +373,7 @@ def test_plugin_versions_are_synchronized():
         if plugin["name"] == "joesys-skills"
     )
 
-    assert claude_plugin["version"] == "22.6.0"
+    assert claude_plugin["version"] == "23.0.0"
     assert codex_plugin["version"] == claude_plugin["version"]
     assert antigravity_plugin["version"] == claude_plugin["version"]
     assert marketplace_version == claude_plugin["version"]
@@ -402,16 +404,21 @@ def test_generated_docs_have_no_cross_host_path_contradictions(tmp_path):
     assert "`.claude/` directory doesn't exist" not in combined
 
 
-def test_generated_manifest_publishes_release_22_6_with_26_skills(tmp_path):
+def test_generated_manifest_publishes_release_23_0_with_27_skills(tmp_path):
     output = tmp_path / "joesys-skills"
     manifest = codex_adapter.build_collection(REPO_ROOT, output)
 
-    assert manifest["source_version"] == "22.6.0"
-    assert len(manifest["installed_skills"]) == 26
+    assert manifest["source_version"] == "23.0.0"
+    assert len(manifest["installed_skills"]) == 27
+    assert "blueprint" in manifest["installed_skills"]
     assert "prompt" in manifest["installed_skills"]
     assert "teach-me" in manifest["installed_skills"]
     assert (output / "ai-council" / "helpers" / "council_state.py").is_file()
     assert not (output / "ai-council" / "helpers" / "test_council_state.py").exists()
+    assert (output / "blueprint" / "helpers" / "render_blueprint.py").is_file()
+    assert (output / "blueprint" / "references" / "plan-templates.md").is_file()
+    assert (output / "blueprint" / "references" / "builder-check-brief.md").is_file()
+    assert not (output / "blueprint" / "helpers" / "test_render_blueprint.py").exists()
     assert (output / "restructure-commit" / "helpers" / "dag_rewrap.py").is_file()
     assert (output / "restructure-commit" / "references" / "book-toc-examples.md").is_file()
     assert not (output / "restructure-commit" / "helpers" / "test_dag_rewrap.py").exists()

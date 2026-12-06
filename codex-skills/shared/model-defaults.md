@@ -2,7 +2,7 @@
 
 Single source of truth for default model identifiers and CLI flags used across skills. When a model version changes, update this file — all skills that reference it will pick up the new defaults.
 
-**Consumers:** all skills that spawn same-platform subagents, plus ai-council, codereview, quick-review, architect, and security-audit
+**Consumers:** all skills that spawn same-platform subagents, plus ai-council, blueprint, codereview, quick-review, architect, and security-audit
 
 ---
 
@@ -36,6 +36,16 @@ Notes on AI Council seats:
 - Never use full-bypass flags (`--dangerously-skip-permissions`, `bypassPermissions`, `--always-approve`) by default.
 - Do not pass `--sandbox read-only` to Grok (refused in live runs; see § Grok below).
 - Fable is intentionally pinned to `high` (Anthropic's effort scale extends up to `ultrathink`).
+
+## Planning Approved Models
+
+Single source of truth for `$blueprint` model preflight checks. Update this table when approved planning models or effort thresholds change.
+
+| Model Family | Minimum Approved Effort | Notes |
+|---|---|---|
+| Neon (`gemini-4-neon`) | `xhigh` (extra) | Antigravity / Google |
+| Fable (`claude-fable-5-2` / `fable`) | `high` or higher | Anthropic / Claude |
+| Astra (`gpt-6.2-astra`) | `xhigh` | OpenAI / Codex |
 
 ## Review Model Routing
 
