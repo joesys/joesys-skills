@@ -93,6 +93,42 @@ def test_blueprint_enforces_one_question_decision_card_and_dynamic_progress_bar(
         assert "Play It Back" in normalized
 
 
+def test_blueprint_filters_out_obvious_questions_and_hunts_architectural_blindspots() -> None:
+    for skill in blueprint_skills():
+        normalized = compact(skill)
+        assert "Strict Facts vs. Decisions Split" in normalized
+        assert "fresh read-only subagent" in normalized
+        assert "No fixed question cap" in normalized
+        assert "typically 3-5 questions" not in normalized
+        assert "typically 6-10 questions" not in normalized
+        assert "typically 4-7 questions" not in normalized
+        assert "Assumed Baseline" in normalized
+        assert "Question Worthiness Gate" in normalized
+        assert "Hard to reverse (one-way door)" in normalized
+        assert "Genuine trade-off" in normalized
+        assert "Unstated blindspot" in normalized
+        assert "Nod-Along Test" in normalized
+        assert "Ungrillable escape hatch" in normalized
+        assert "Anti-Passivity Check" in normalized
+        assert "decision frontier is empty" in normalized
+        assert "Tech-Lead Architectural Choices & Blindspots" in normalized
+        assert "Architectural & Blindspot Lenses" in normalized
+        assert "Source of Truth & State Ownership" in normalized
+        assert "Boundaries, Seams & Coupling" in normalized
+        assert "Data Lifecycle, Identity & Evolution" in normalized
+        assert "Failure Modes, Concurrency & Ordering" in normalized
+        assert "Trust, Authority & Blast Radius" in normalized
+        assert "Domain Edge Cases & Fuzzy Terms" in normalized
+        assert "Scale, Cost & Operational Shape" in normalized
+        assert "Axes of Change vs. Simplicity" in normalized
+        assert "Hunt for Operator Blindspots" in normalized
+        assert "Blindspot check:" in normalized
+
+    for folder in (CANONICAL_DIR, CODEX_DIR):
+        brief = compact(read(folder / "references" / "builder-check-brief.md"))
+        assert "Structural Blindspots" in brief
+
+
 def test_blueprint_supports_adaptive_sizing_and_progressive_phasing() -> None:
     for skill in blueprint_skills():
         normalized = compact(skill)

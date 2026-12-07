@@ -16,7 +16,7 @@ You are reviewing a draft blueprint **cold** — you were NOT part of the planni
 4. **Type-Specific Readiness:**
    - **Full Phased Blueprint (`full-blueprint`):** Are the phases ordered for a clear reason (risk reduction, dependency, early proof)? Does each phase state what it delivers and what stays deferred? Does Phase 1 have enough clarity to kick off `/blueprint phase 1` without guessing the whole architecture? (Do *not* demand file-level task lists for later phases — those are intentionally deferred.)
    - **Phase Detail Plan (`phase-plan`) or Small Feature (`small-feature`):** Are the core data shapes, module/system boundaries, ordered small verifiable units, and real-surface proof checks concrete enough that a builder can write the first failing test without asking the user?
-5. **Hidden Assumptions:** List any silent defaults the author seems to have assumed without writing down.
+5. **Hidden Assumptions & Structural Blindspots:** List any silent defaults the author seems to have assumed without writing down, plus any unexamined load-bearing structural decision (source of truth, boundaries/coupling, failure/concurrency behavior, data lifecycle/migration, trust boundaries, or scaling bottlenecks) that would force a builder to quietly make a hard-to-reverse architectural choice.
 
 ## Required Output Format
 
