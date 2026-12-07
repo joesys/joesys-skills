@@ -2,8 +2,8 @@
 
 This skill adapts workflow ideas from two MIT-licensed planning skills:
 
-1. `grill-me` by Matt Pocock (`https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me`):
-   decision-tree questioning, codebase-first exploration, and providing recommended answers.
+1. `grill-me` and `domain-modeling` by Matt Pocock (`https://github.com/mattpocock/skills`):
+   unbounded decision-tree frontier questioning, strict facts-vs-decisions split with subagent lookup, recommended answers, hard-to-reverse trade-off filtering, domain-boundary probing, ungrillable escape hatch, and anti-passivity check.
 2. `brainstorming` by Jesse Vincent in `obra/superpowers` (`https://github.com/obra/superpowers/tree/main/skills/brainstorming`):
    Look Before You Ask, Play It Back, Size the Work, Approaches comparison, Builder Check, and the approval Hard Gate.
 

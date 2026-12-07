@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "joesys-skills",
   "displayName": "joesys skills",
-  "version": "23.0.0",
+  "version": "23.1.0",
   "description": "Custom agent skills — prompt writing, project and feature planning, plain-language answer re-explanation, Socratic tutoring, multi-model AI delegation, structured git commits, cross-session handoffs, code review, quick review, readability review, human review guide, codebase explanation, codebase quality audit, devlog writing, retrospectives, interaction review, and screenshot analysis",
   "author": {
     "name": "joesys",
