@@ -1,6 +1,6 @@
 {
   "name": "joesys-skills",
-  "source_version": "23.1.0",
+  "source_version": "24.0.0",
   "installed_skills": [
     "ai-council",
     "architect",
@@ -14,6 +14,7 @@
     "create-verification-skill",
     "devlog",
     "explain",
+    "field-study",
     "handoff",
     "huh",
     "human-review-guide",
@@ -43,6 +44,7 @@
     "$create-verification-skill",
     "$devlog",
     "$explain",
+    "$field-study",
     "$handoff",
     "$huh",
     "$human-review-guide",

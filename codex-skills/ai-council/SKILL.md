@@ -96,6 +96,7 @@ Include these rules verbatim in every seat prompt across Stages 1, 2, and 3:
 1. **Preflight capabilities:** Call `orchestrator_capabilities` once. Check each seat pinned in `../shared/model-defaults.md` Section AI Council Seats.
    - If a pinned model ID is missing from the shortened list (`omittedModels > 0`), run a targeted `orchestrator_capabilities` call with `search` for that ID before treating it as missing.
    - Judge a disabled provider from its `constraints` field (e.g., `Provider instance is disabled.`), never from an empty `models` array.
+   - For the **Grok 4.7** seat, accept either enabled provider serving `grok-4.7`: check `grok` (`reasoningEffort: "xhigh"`) first, then `cursor` (`reasoning_effort: "xhigh"`). Both serve the same pinned `grok-4.7` model - pick one and never launch both for the same seat.
    - Skip any disabled or missing pinned seat immediately, notify the user with the exact reason, and never substitute another model.
 2. **Parallel async launch:** Launch every eligible seat in one turn via `delegate_task` - **including the host's own model family** (so every seat gets identical isolation and its pinned effort).
    - Required fields: `mode: "async"`, `interactionMode: "default"`, explicit `target.providerInstanceId`, `target.model`, and `target.options` from `../shared/model-defaults.md` Section AI Council Seats.
