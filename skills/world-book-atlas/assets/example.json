@@ -1,0 +1,153 @@
+{
+  "title": "The Sounding Isles",
+  "edition": "Year 42",
+  "lead": "Two councils own the shores. One ferryman decides whether the winter mail gets through.",
+  "start": "last-crossing",
+  "pages": [
+    {
+      "id": "last-crossing",
+      "section": "Chapters",
+      "title": "The last crossing",
+      "status": "Witness account",
+      "body": [
+        "The ferryman came home with the mailbag dry and the boat full of stones. His daughter counted every stone before she let him in.",
+        "Each stone bought a place aboard the ice ferry. Each had been left behind by somebody who decided to walk."
+      ],
+      "quote": "I counted forty passengers at the quay. I counted forty stones at home.",
+      "links": [
+        "council",
+        "winter"
+      ]
+    },
+    {
+      "id": "council",
+      "section": "Factions",
+      "title": "The Lantern Council",
+      "status": "Recognised authority",
+      "body": [
+        "The Council appoints the beacon keepers on the eastern shore. By the terms of the crossing treaty, only a keeper can extinguish a lamp.",
+        "The ferrymen collect the tolls. They have no vote on the Council."
+      ],
+      "links": [
+        "winter",
+        "last-crossing"
+      ]
+    },
+    {
+      "id": "winter",
+      "section": "Timeline",
+      "title": "The winter closure",
+      "status": "Year 42 · Cause disputed",
+      "body": [
+        "The East Light goes out. By sunrise the old landing lies under the ice. Three keepers sign the inquiry. The fourth returns the paper unmarked."
+      ],
+      "links": [
+        "last-crossing",
+        "council"
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "id": "narrows",
+      "title": "The winter passage",
+      "subtitle": "Jurisdiction and ferry rights",
+      "section": "THE NARROWS",
+      "footer": "FICTIONAL   /   Year 42     •     Schematic coastline     •     North up",
+      "note": "The ferry lease covers the crossing. Each island retains its own courts.",
+      "layers": [
+        {
+          "label": "Western assembly",
+          "fill": "#8ec7a6",
+          "path": "M-12 174 L160 143 239 183 259 275 390 320 380 367 507 393 553 495 479 547 505 614 433 700 385 705 357 766 265 798 196 945 90 902 -12 956Z"
+        },
+        {
+          "label": "Lantern Council",
+          "fill": "#e6a592",
+          "path": "M1260 362 L1110 410 1017 379 998 448 935 464 981 608 860 657 821 771 737 790 717 888 592 1027 656 1103 806 1087 942 1182 1202 1083 1260 1105Z"
+        },
+        {
+          "label": "Ferry lease",
+          "fill": "hatch",
+          "path": "M406 475 L545 424 963 816 830 935Z"
+        },
+        {
+          "label": "Mail crossing",
+          "stroke": "#155884",
+          "dash": true,
+          "path": "M478 500 Q673 795 852 834"
+        },
+        {
+          "label": "Ice edge · Last report",
+          "stroke": "#763d80",
+          "path": "M95 1055 Q450 1020 612 686 T895 110"
+        }
+      ],
+      "labels": [
+        [
+          295,
+          423,
+          "WEST ISLE"
+        ],
+        [
+          1016,
+          975,
+          "EAST ISLE"
+        ],
+        [
+          988,
+          278,
+          "Grey Sound",
+          "sea"
+        ],
+        [
+          358,
+          1152,
+          "Drift ice",
+          "sea"
+        ]
+      ],
+      "spots": [
+        {
+          "title": "West Quay",
+          "point": [
+            478,
+            500
+          ],
+          "label": [
+            285,
+            574
+          ],
+          "note": "Here the mailbags are sealed.",
+          "to": "last-crossing"
+        },
+        {
+          "title": "East Light",
+          "point": [
+            852,
+            834
+          ],
+          "label": [
+            975,
+            755
+          ],
+          "note": "A lamp only the keepers may put out.",
+          "to": "council"
+        },
+        {
+          "title": "Old Landing",
+          "point": [
+            266,
+            794
+          ],
+          "label": [
+            365,
+            745
+          ],
+          "note": "The last boat left here before dawn.",
+          "to": "winter"
+        }
+      ]
+    }
+  ]
+}

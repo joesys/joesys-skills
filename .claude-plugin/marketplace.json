@@ -10,8 +10,8 @@
     {
       "name": "joesys-skills",
       "source": "./",
-      "description": "Custom Claude Code skills — prompt writing, project and feature planning, plain-language answer re-explanation, Socratic tutoring, multi-model AI delegation, structured git commits, cross-session handoffs, code review, quick review, readability review, human review guide, codebase explanation, codebase quality audit, devlog writing, narrated field-study videos, retrospectives, interaction review, and screenshot analysis",
-      "version": "24.0.0",
+      "description": "Custom Claude Code skills — prompt writing, project and feature planning, plain-language answer re-explanation, Socratic tutoring, multi-model AI delegation, structured git commits, cross-session handoffs, code review, quick review, readability review, human review guide, codebase explanation, codebase quality audit, devlog writing, narrated field-study videos, illustrated world books and atlases, retrospectives, interaction review, and screenshot analysis",
+      "version": "25.0.0",
       "category": "development",
       "homepage": "https://github.com/joesys/joesys-skills",
       "tags": [
@@ -49,6 +49,9 @@
         "video",
         "narration",
         "kokoro",
+        "world-book-atlas",
+        "worldbuilding",
+        "atlas",
         "blog",
         "writing",
         "insight",
