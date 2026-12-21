@@ -1,6 +1,6 @@
 {
   "name": "joesys-skills",
-  "source_version": "24.0.0",
+  "source_version": "25.0.0",
   "installed_skills": [
     "ai-council",
     "architect",
@@ -29,7 +29,8 @@
     "security-audit",
     "ss",
     "teach-me",
-    "why"
+    "why",
+    "world-book-atlas"
   ],
   "skill_mentions": [
     "$ai-council",
@@ -59,7 +60,8 @@
     "$security-audit",
     "$ss",
     "$teach-me",
-    "$why"
+    "$why",
+    "$world-book-atlas"
   ],
   "adapter_version": "2.0.0"
 }

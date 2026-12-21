@@ -43,6 +43,7 @@ EXPECTED_SKILLS = {
     "ss",
     "teach-me",
     "why",
+    "world-book-atlas",
 }
 
 SAME_PLATFORM_SUBAGENT_SKILLS = {
@@ -375,7 +376,7 @@ def test_plugin_versions_are_synchronized():
         if plugin["name"] == "joesys-skills"
     )
 
-    assert claude_plugin["version"] == "24.0.0"
+    assert claude_plugin["version"] == "25.0.0"
     assert codex_plugin["version"] == claude_plugin["version"]
     assert antigravity_plugin["version"] == claude_plugin["version"]
     assert marketplace_version == claude_plugin["version"]
@@ -406,16 +407,25 @@ def test_generated_docs_have_no_cross_host_path_contradictions(tmp_path):
     assert "`.claude/` directory doesn't exist" not in combined
 
 
-def test_generated_manifest_publishes_release_24_0_with_28_skills(tmp_path):
+def test_generated_manifest_publishes_release_25_0_with_29_skills(tmp_path):
     output = tmp_path / "joesys-skills"
     manifest = codex_adapter.build_collection(REPO_ROOT, output)
 
-    assert manifest["source_version"] == "24.0.0"
-    assert len(manifest["installed_skills"]) == 28
+    assert manifest["source_version"] == "25.0.0"
+    assert len(manifest["installed_skills"]) == 29
     assert "blueprint" in manifest["installed_skills"]
     assert "field-study" in manifest["installed_skills"]
     assert "prompt" in manifest["installed_skills"]
     assert "teach-me" in manifest["installed_skills"]
+    assert "world-book-atlas" in manifest["installed_skills"]
+    assert (output / "world-book-atlas" / "helpers" / "build.py").is_file()
+    assert (output / "world-book-atlas" / "helpers" / "proof.cjs").is_file()
+    assert (output / "world-book-atlas" / "assets" / "example.json").is_file()
+    assert (output / "world-book-atlas" / "assets" / "reader.html").is_file()
+    assert (output / "world-book-atlas" / "references" / "atlas.md").is_file()
+    assert (output / "world-book-atlas" / "references" / "reader.md").is_file()
+    assert (output / "world-book-atlas" / "references" / "delivery.md").is_file()
+    assert not (output / "world-book-atlas" / "references" / "cradle.md").exists()
     assert (output / "field-study" / "helpers" / "field_study_studio.py").is_file()
     assert (output / "field-study" / "references" / "context-mining.md").is_file()
     assert (output / "field-study" / "references" / "intent-playbooks.md").is_file()
