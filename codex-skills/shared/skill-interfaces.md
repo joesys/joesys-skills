@@ -418,3 +418,19 @@ interfaces, update all callers listed below.
 - Implementation handoff: embeds `$joesys-mode` (and optional `$architect` or `$blueprint phase <N>`) inside every generated plan
 - Preferences: quietly loads `.codex/skill-context/preferences.md` (checking `.agents/skill-context/` first in Antigravity)
 
+## Field Study Interface
+
+**Invocation:** `$field-study [--teach | --explain | --review] [--voice <speaker>] [--music <path> | --no-music] [--1080p | --720p-only | --4k-only] [--out <dir>] [--since <range>] [--auto] <topic or path>`
+
+**Behavior contract:**
+- Clarifies video intent whenever unclear: **Teach** (`teach`), **Explain a process** (`explain`), or **Review guide for a decision** (`review`). Works for game development and general technical/creative topics.
+- Mines git history (commits, diffs, reverts, ADRs, devlog scraps), chat/session history (Claude Code, Codex, and Antigravity `transcript.jsonl`), and existing workspace captures/docs first (optionally via parallel read-only subagents for wide histories, scoped by `--since <range>`), checks local tooling via `../field-study/helpers/field_study_studio.py doctor`, and asks before downloading Kokoro ONNX models or creating the cached Python 3.12 environment (`~/.cache/field-study/`).
+- Writes a declarative `storyboard.json` using the 8 slate-and-gold editorial layouts (`title`, `full`, `callout`, `split`, `trio`, `aside`, `metrics`, `closing`) and pauses for quick script/storyboard approval before rendering unless `--auto` is set.
+- Synthesizes narration locally with `kokoro-onnx` (default `af_heart`, content-hash cached, pronunciation overrides kept separate from exact on-screen captions), mixes voice with a subtle ducked procedural ambient bed by default (`--music <path>` or `--no-music` to override), renders a chaptered **4K master + 720p share MP4** pair alongside `.srt` subtitles and `viewing-notes.md`, and verifies output integrity + visually inspects `QC.jpg` before delivery.
+
+**Callers:**
+- None currently — this skill is user-invoked only
+
+**Outbound interfaces (soft):**
+- Preferences: quietly loads `.codex/skill-context/preferences.md` and `.codex/skill-context/field-study.md` (checking `.agents/skill-context/` first in Antigravity)
+

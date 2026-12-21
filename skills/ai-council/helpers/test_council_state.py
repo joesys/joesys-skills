@@ -516,6 +516,18 @@ def test_leak_scan_supports_allowlist_and_does_not_block(tmp_path: Path, capsys)
     assert "vertexaisearch.cloud.google.com" in matches
 
 
+def test_cursor_self_id_and_leak_scan_are_handled() -> None:
+    cleaned = cs.sanitize_response("As Cursor, I recommend PostgreSQL for strict transactions.")
+    assert cleaned == "I recommend PostgreSQL for strict transactions."
+
+    scan = cs.scan_for_leaks("Powered by Cursor on this run.\n")
+    assert scan["leak_count"] == 1
+    assert scan["matches"][0]["match"] == "Cursor"
+
+    allowed = cs.scan_for_leaks("Compare Cursor and VS Code.\n", allow=["Cursor"])
+    assert allowed["leak_count"] == 0
+
+
 def test_grok_joined_begin_marker_passes_transcript_but_fails_screen_capture(tmp_path: Path) -> None:
     home = tmp_path / "home"
     cwd = Path("/home/tester/Projects/demo")

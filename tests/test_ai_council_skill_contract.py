@@ -27,7 +27,9 @@ def test_council_defines_four_seats_in_model_defaults_only() -> None:
     assert "| Neon | `antigravity` | `gemini-4-neon` | `thought_level: \"xhigh\"` | `agy` |" in defaults
     assert "| Astra | `codex` | `gpt-6.2-astra` | `reasoningEffort: \"xhigh\"` | `codex` |" in defaults
     assert "| Fable | `claudeAgent` | `claude-fable-5-2` | `effort: \"high\"` | `claude` |" in defaults
-    assert "| Grok 4.7 | `grok` | `grok-4.7` | `reasoningEffort: \"xhigh\"` | `grok` |" in defaults
+    assert "| Grok 4.7 | `grok` or `cursor` | `grok-4.7` | `reasoningEffort: \"xhigh\"` (`grok`) / `reasoning_effort: \"xhigh\"` (`cursor`) | `grok` |" in defaults
+    assert "Grok 4.7 provider alias (T3 Code)" in defaults
+    assert "Never launch both providers for the same Grok 4.7 seat" in defaults
     assert "Never silently substitute" in defaults
 
     canonical, codex = skills()
@@ -57,6 +59,8 @@ def test_backend_priority_and_t3_herdr_contracts() -> None:
         assert 'test "${HERDR_ENV:-}" = 1' in skill
         assert "orchestrator_capabilities" in skill
         assert "omittedModels" in skill
+        assert 'reasoning_effort: "xhigh"' in skill
+        assert "never launch both for the same seat" in normalized
         assert "delegate_task" in skill
         assert 'interactionMode: "default"' in skill
         assert "Never use `t3_thread_send` for Stage 2 or Stage 3" in normalized
