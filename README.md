@@ -1,6 +1,6 @@
 # joesys-skills
 
-A collection of 28 agent skills for Claude Code, Codex, and Antigravity: turn
+A collection of 29 agent skills for Claude Code, Codex, and Antigravity: turn
 rough ideas into reusable prompts, plan projects and features, consult other AI
 models, review code, understand projects, improve engineering workflows, and
 preserve or publish development work.
@@ -83,6 +83,7 @@ codex plugin marketplace upgrade
 | Preserve and publish | [`handoff`](#handoff) | Create or resume a drift-aware semantic checkpoint |
 | Preserve and publish | [`devlog`](#devlog) | Capture insights as scraps or development posts |
 | Preserve and publish | [`field-study`](#field-study) | Produce narrated documentary, teaching, or decision review-guide videos with local Kokoro AI voiceover |
+| Preserve and publish | [`world-book-atlas`](#world-book-atlas) | Design, build, and verify offline illustrated world books, lore bibles, and clickable vector atlases |
 | Preserve and publish | [`commit`](#commit) | Create atomic single-unit Conventional Commits and nested OneFlow Option 3 histories |
 | Preserve and publish | [`restructure-commit`](#restructure-commit) | Group recent commits into one bubble, or organize a branch into a 3-level Book Table of Contents |
 | Preserve and publish | [`ss`](#ss) | Turn recent screenshots into actionable context |
@@ -679,6 +680,22 @@ notes, and builds a `QC.jpg` contact sheet for visual verification.
 /field-study --explain --since "3 days ago" docs/plan/phase-2.5/
 /field-study --review "compare art styles A, B, and C2" --voice am_michael
 /field-study --review "compare shaders" --1080p --no-music
+```
+
+### world-book-atlas
+
+Design, build, revise, and verify illustrated fictional world books, interactive
+lore bibles, and clickable political, campaign, or regional atlases. Keeps a
+dark illustrated reader paired with light `1800 x 1360` technical SVG map plates,
+ships a zero-dependency Python compiler (`helpers/build.py`) that packages a
+portable offline `file://` edition and `.zip` archive with editable sources, and
+includes an optional Playwright offline verifier (`helpers/proof.cjs`) for wide
+and narrow layouts, SVG text-overlap checks, 2x PNG plates, and searchable PDF
+export.
+
+```text
+/world-book-atlas "build a world book and regional atlas from docs/bible/"
+/world-book-atlas world.json
 ```
 
 ### commit

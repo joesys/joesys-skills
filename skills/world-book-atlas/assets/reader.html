@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Book</title>
+<style>
+:root{--paper:#f6edda;--quiet:#c2b9a9;--gold:#dfb572;--line:#423932;--pad:clamp(19px,5.4vw,112px);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#100f10;color:var(--paper);font:clamp(18px,1.46vw,23px)/1.54 Georgia,serif}
+a,button,select{font:500 15px/1.45 'Segoe UI',Arial,sans-serif;text-decoration:none;color:var(--gold)}
+button,select{cursor:pointer;background:#1a191a;border:1px solid var(--line);padding:9px 14px;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:hover,button:hover,a[aria-current]{color:white;text-decoration:underline;text-underline-offset:6px}
+header,nav,.row,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+header{min-height:76px;padding:16px var(--pad);justify-content:space-between;border-bottom:1px solid var(--line)}
+nav a{color:var(--quiet)}.eyebrow,#brand{font:600 12px/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+#brand{font-size:16px}main{overflow-wrap:anywhere;max-width:2000px;margin:auto;padding:38px var(--pad)}
+h1,h2,h3{font-weight:400;letter-spacing:-.025em;line-height:1.04;margin:14px 0 24px;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,88px)}h2{font-size:clamp(32px,3vw,54px)}
+.cover{position:relative;isolation:isolate;min-height:63vh;display:grid;align-content:center;padding:54px var(--pad);margin:-38px calc(-1 * var(--pad)) 42px;background:#193540;overflow:hidden}
+.cover img,.cover svg,.cover:after{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-2}
+.cover svg{left:30%;width:125%;height:175%;top:-24%;mask-image:linear-gradient(90deg,transparent 6%,black 29%);filter:sepia(.6) brightness(.7);pointer-events:none}
+.cover:after{content:"";z-index:-1;background:linear-gradient(90deg,#100f10 8%,#100f10dd 35%,#100f1022),linear-gradient(0deg,#100f10aa,transparent)}
+.cover h1{max-width:11ch;font-size:clamp(55px,7.9vw,149px);line-height:.95;margin-bottom:0}
+.cover p{max-width:26em}.start{background:#e3bd80;color:#211910;width:fit-content;padding:14px 23px}.start:hover{color:#211910}
+.row{padding-bottom:22px}.grid,.split{display:grid;grid-template-columns:minmax(170px,23%) minmax(0,1fr);gap:5vw}
+.split{grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);gap:3.4vw}
+aside a,article a,#more a,.contents a{display:block;border-top:1px solid var(--line);padding:13px 0}
+.contents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
+article{max-width:70ch}article p:first-of-type{font-size:1.17em}blockquote{margin:32px 0;padding-left:22px;border-left:2px solid var(--gold);font-size:1.3em}
+figure{margin:0 0 24px}img,svg{width:100%;height:auto;display:block}
+figcaption{font-size:.85em;color:var(--quiet);padding:8px 0}
+.controls{margin-top:14px;gap:9px}#more{scroll-margin-top:18px}
+.viewport{overflow:auto;max-height:75vh;background:#dfeced;overscroll-behavior:contain}
+[data-place]{cursor:pointer}
+[data-place]:hover circle,[data-place]:focus-visible circle,[data-place].on circle{fill:#007877;stroke:#fff;stroke-width:6px}
+dialog{width:min(1500px,98vw);background:#100f10;border:1px solid var(--line);padding:18px}
+dialog::backdrop{background:#000c}dialog .viewport{background:#100f10;margin-top:12px}
+@media(max-width:940px){.grid,.split{grid-template-columns:1fr}.grid aside{display:flex;flex-wrap:wrap;gap:0 15px}.cover svg{left:8%;width:215%}.cover{min-height:480px}header{gap:10px}nav{gap:10px 16px}nav a{font-size:14px}}
+</style>
+<header><a href="#home" id="brand"></a><nav></nav></header>
+<main></main><dialog><button id="close">Close</button> <button id="detail">Zoom / fit</button><div class="viewport"></div></dialog>
+<script>
+const book=/*WORLD*/
+const $=s=>document.querySelector(s)
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const maps=book.maps||[], pages=book.pages, items=[...pages,...maps]
+const byId=new Map(items.map(row=>[row.id,row]))
+const sections=[...new Set(pages.map(p=>p.section))]
+const groups=sections.map(s=>[s,pages.filter(p=>p.section===s)])
+if(maps.length)groups.push(['Atlas',maps])
+const link=(id,t,c='')=>'<a class="'+c+'" href="#'+id+'" '+(id===location.hash.slice(1)?'aria-current="page"':'')+'>'+safe(t||byId.get(id).title)+'</a>'
+const tag=t=>'<div class="eyebrow">'+safe(t)+'</div>'
+const image=p=>'<img src="'+p.image+'" alt="'+safe(p.alt)+'">'
+const figure=p=>p.image?'<figure><button class="picture" data-id="'+p.id+'" aria-label="Enlarge plate">'+image(p)+'</button><figcaption>'+safe(p.caption||p.alt)+'</figcaption></figure>':''
+const turn=p=>{const i=pages.indexOf(p);return '<div class="controls">'+(i?link(pages[i-1].id,'← Previous'):'')+link('home','Contents')+(pages[i+1]?link(pages[i+1].id,'Next →'):'')+'</div>'}
+const index=rows=>rows.map(r=>link(r.id)).join('')
+const main=$('main'),modal=$('dialog')
+$('#brand').textContent=book.title
+let lastMap=null
+function render(){
+ const p=byId.get(location.hash.slice(1))
+ $('nav').innerHTML=groups.map(([s,rows])=>link(rows[0].id,s)).join('')
+ document.title=(p?p.title+' · ':'')+book.title
+ if(!p){
+  const hero=byId.get(book.cover||book.start)
+  const cover=hero.image?image(hero):maps.length?maps[0].svg.replace(/tabindex="0"/g,'tabindex="-1"').replace('<svg ','<svg aria-hidden="true" '):''
+  main.innerHTML='<section class="cover">'+cover+tag('Illustrated world book  /  '+book.edition)+'<h1>'+safe(book.title)+'</h1><p>'+safe(book.lead)+'</p>'+link(book.start,'Begin reading →','start')+'</section><div class="contents">'+groups.map(([s,rows])=>'<section>'+tag(s)+'<p>'+index(rows)+'</p></section>').join('')+'</div>'
+ }else if(!p.svg){
+  main.innerHTML=tag(p.section+'  /  '+p.status)+'<h1>'+safe(p.title)+'</h1><div class="grid"><aside>'+index(pages.filter(r=>r.section===p.section))+'</aside><article>'+figure(p)+p.body.map(t=>'<p>'+safe(t)+'</p>').join('')+(p.quote?'<blockquote>“'+safe(p.quote)+'”</blockquote>':'')+(p.links||[]).filter(id=>!maps.some(m=>m.id===id&&m.spots.some(s=>s.to===p.id))).map(id=>link(id)).join('')+maps.filter(m=>m.spots.some(s=>s.to===p.id)).map(m=>link(m.id,'Atlas · '+m.title)).join('')+turn(p)+'</article></div>'
+ }else{
+  main.innerHTML=tag(book.edition+'  /  Atlas')+'<h1>'+safe(p.title)+'</h1><div class="row">'+index(maps)+'</div><div class="split"><div><div id="chart" class="viewport">'+p.svg+'</div><div class="controls"><button id="zoom">Zoom / fit</button><select aria-label="Place index" id="places"><option value="">Overview</option>'+p.spots.map((s,i)=>'<option value="'+i+'">'+safe(s.title)+'</option>').join('')+'</select>'+link('home','Contents')+'</div></div><section id="more" aria-live="polite"></section></div>'
+  const chart=$('#chart'),svg=chart.firstChild,select=$('#places')
+  function choose(value,focus){
+   const s=p.spots[value]
+   select.value=value
+   svg.querySelectorAll('[data-place]').forEach(el=>el.classList.toggle('on',el.dataset.place===value))
+   $('#more').innerHTML=s?tag('Field record')+'<h2>'+safe(s.title)+'</h2>'+figure(byId.get(s.to))+'<p>'+safe(s.note)+'</p>'+link(s.to,'Read · '+byId.get(s.to).title+' →'):tag(p.section)+'<p>'+safe(p.note)+'</p><p>Select a number or use the place index.</p>'
+   if(focus&&innerWidth<=940)$('#more').scrollIntoView({block:'nearest'})
+  }
+  svg.onclick=e=>{const target=e.target.closest('[data-place]');if(target)choose(target.dataset.place,true)}
+  svg.onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.place!==undefined){e.preventDefault();choose(e.target.dataset.place,true)}}
+  select.onchange=()=>choose(select.value,true)
+  $('#zoom').onclick=()=>{svg.style.width=svg.style.width?'':'max(180%, 1100px)'}
+  choose(lastMap?.id===p.id?lastMap.place:'',false)
+  if(lastMap?.id===p.id){svg.style.width=lastMap.width;chart.scrollTo(lastMap.x,lastMap.y)}
+  chart.dataset.id=p.id
+ }
+ scrollTo(0,0)
+}
+function route(){
+ const c=$('#chart')
+ if(c)lastMap={id:c.dataset.id,place:$('#places').value,width:c.firstChild.style.width,x:c.scrollLeft,y:c.scrollTop}
+ if(modal.open)modal.close()
+ render()
+}
+main.onclick=e=>{const b=e.target.closest('.picture');if(b){$('dialog .viewport').innerHTML=image(byId.get(b.dataset.id));modal.showModal()}}
+$('#close').onclick=()=>modal.close()
+$('#detail').onclick=()=>{const im=$('dialog img');im.style.width=im.style.width?'':'220%'}
+window.addEventListener('hashchange',route);route()
+</script>
+</html>

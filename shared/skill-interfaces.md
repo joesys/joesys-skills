@@ -434,3 +434,18 @@ interfaces, update all callers listed below.
 **Outbound interfaces (soft):**
 - Preferences: quietly loads `.claude/skill-context/preferences.md` and `.claude/skill-context/field-study.md` (checking `.agents/skill-context/` first in Antigravity)
 
+## World Book Atlas Interface
+
+**Invocation:** `/world-book-atlas [<topic, setting, or world.json>]`
+
+**Behavior contract:**
+- Designs, builds, revises, and verifies illustrated fictional world books, interactive lore bibles, and clickable vector atlases (`references/reader.md`, `references/atlas.md`, `references/delivery.md`).
+- Maintains persistent IDs across prose, timelines, factions, captions, and map hotspots; pairs a dark illustrated reader (`assets/reader.html`) with light `1800 x 1360` vector SVG map plates; and compiles a portable offline `file://` edition plus rebuildable `.zip` archive using standard-library Python (`skills/world-book-atlas/helpers/build.py`).
+- Optionally runs an offline Playwright verifier (`skills/world-book-atlas/helpers/proof.cjs`) at 1440 px and 375 px to validate links, keyboard/mouse map controls, SVG text bounds and overlaps, 3600 x 2720 PNG plates, and searchable `atlas.pdf` export.
+
+**Callers:**
+- None currently — this skill is user-invoked only
+
+**Outbound interfaces (soft):**
+- Preferences: quietly loads `.claude/skill-context/preferences.md` and `.claude/skill-context/world-book-atlas.md` (checking `.agents/skill-context/` first in Antigravity)
+

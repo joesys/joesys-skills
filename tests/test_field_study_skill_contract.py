@@ -114,7 +114,7 @@ def test_field_study_ships_all_references_helper_and_docs_registration() -> None
 
     readme = compact(read(README))
     interfaces = read(INTERFACES)
-    assert "A collection of 28 agent skills" in readme
+    assert "A collection of 29 agent skills" in readme
     assert "| Preserve and publish | [`field-study`](#field-study) |" in readme
     assert "### field-study" in readme
     assert "/field-study" in readme
