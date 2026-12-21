@@ -1,6 +1,6 @@
 # joesys-skills
 
-A collection of 27 agent skills for Claude Code, Codex, and Antigravity: turn
+A collection of 28 agent skills for Claude Code, Codex, and Antigravity: turn
 rough ideas into reusable prompts, plan projects and features, consult other AI
 models, review code, understand projects, improve engineering workflows, and
 preserve or publish development work.
@@ -82,6 +82,7 @@ codex plugin marketplace upgrade
 | Improve | [`interaction-review`](#interaction-review) | Grade human-AI collaboration and coach improvements |
 | Preserve and publish | [`handoff`](#handoff) | Create or resume a drift-aware semantic checkpoint |
 | Preserve and publish | [`devlog`](#devlog) | Capture insights as scraps or development posts |
+| Preserve and publish | [`field-study`](#field-study) | Produce narrated documentary, teaching, or decision review-guide videos with local Kokoro AI voiceover |
 | Preserve and publish | [`commit`](#commit) | Create atomic single-unit Conventional Commits and nested OneFlow Option 3 histories |
 | Preserve and publish | [`restructure-commit`](#restructure-commit) | Group recent commits into one bubble, or organize a branch into a 3-level Book Table of Contents |
 | Preserve and publish | [`ss`](#ss) | Turn recent screenshots into actionable context |
@@ -658,6 +659,27 @@ section with one repo path per line to `~/.claude/skill-context/devlog.md`
 `.agents/skill-context/devlog.md` or `~/.claude/skill-context/devlog.md`).
 `--from-scrap` with a path in another repo prints the command to run from that
 repo, because the post and its commit belong there.
+
+### field-study
+
+Turn a topic, milestone, or comparison into a narrated documentary-style video
+— built for game development (art direction bake-offs, shader/rig studies,
+devlogs) and applicable to any software or technical topic. If the intent is
+unclear, the skill asks whether the video should **teach**, **explain a
+process**, or serve as a **review guide** for a decision. It mines git history,
+chat history (Claude Code, Codex, and Antigravity session logs), and workspace
+assets for real context, writes the script and `storyboard.json` for approval,
+generates local AI narration with Kokoro ONNX, mixes a subtle ducked ambient
+bed, exports a chaptered 4K master and 720p share MP4 with captions and viewing
+notes, and builds a `QC.jpg` contact sheet for visual verification.
+
+```text
+/field-study "from sprites to illustrated 3D"
+/field-study --teach "how tilemap lighting works"
+/field-study --explain --since "3 days ago" docs/plan/phase-2.5/
+/field-study --review "compare art styles A, B, and C2" --voice am_michael
+/field-study --review "compare shaders" --1080p --no-music
+```
 
 ### commit
 

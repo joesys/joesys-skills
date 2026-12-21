@@ -427,6 +427,8 @@ def test_session_log_skills_document_antigravity_transcripts() -> None:
         "skills/retrospective/references/agent-prompts.md",
         "skills/devlog/references/write-mode.md",
         "skills/devlog/references/agent-prompts.md",
+        "skills/field-study/SKILL.md",
+        "skills/field-study/references/context-mining.md",
     ):
         text = read(relative)
         assert "transcript.jsonl" in text, relative

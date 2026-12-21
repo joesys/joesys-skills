@@ -194,7 +194,7 @@ def test_blueprint_carries_mit_notice_and_docs_registration() -> None:
 
     readme = compact(read(README))
     interfaces = read(INTERFACES)
-    assert "A collection of 27 agent skills" in readme
+    assert "A collection of 28 agent skills" in readme
     assert "| Plan | [`blueprint`](#blueprint) |" in readme
     assert "### blueprint" in readme
     assert "/blueprint" in readme
