@@ -50,7 +50,7 @@ _REDIRECT_BARE_URL_RE = re.compile(
 
 _LEAK_TOKEN_RE = re.compile(
     rf"(?:{_REDIRECT_HOST_PATTERN})"
-    r"|\b(?:Neon|Astra|Fable|Grok|Gemini|Google|OpenAI|GPT|Codex|Claude|Anthropic|xAI|Antigravity)\b",
+    r"|\b(?:Neon|Astra|Fable|Grok|Gemini|Google|OpenAI|GPT|Codex|Claude|Anthropic|xAI|Antigravity|Cursor)\b",
     re.IGNORECASE,
 )
 
@@ -71,11 +71,11 @@ Formal Dissent: <None | verbatim blocking objection you refuse to concede and in
 
 _SELF_ID_LINE_PATTERNS = (
     re.compile(
-        r"^\s*As\s+(?:the\s+)?(?:Claude|GPT|Codex|Antigravity|Gemini|Neon|Astra|Fable|Grok)\b[^.,:\n]*[.,:]\s*",
+        r"^\s*As\s+(?:the\s+)?(?:Claude|GPT|Codex|Antigravity|Gemini|Neon|Astra|Fable|Grok|Cursor)\b[^.,:\n]*[.,:]\s*",
         re.IGNORECASE,
     ),
     re.compile(
-        r"^\s*I\s+am\s+(?:the\s+)?(?:Claude|GPT|Codex|Antigravity|Gemini|Neon|Astra|Fable|Grok)\b[^.,:\n]*[.,:]\s*",
+        r"^\s*I\s+am\s+(?:the\s+)?(?:Claude|GPT|Codex|Antigravity|Gemini|Neon|Astra|Fable|Grok|Cursor)\b[^.,:\n]*[.,:]\s*",
         re.IGNORECASE,
     ),
     re.compile(r"^\s*session\s+id:\s*[0-9a-f-]+\s*$", re.IGNORECASE),
